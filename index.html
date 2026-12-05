@@ -68,6 +68,7 @@
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
   .tags span { font-family: var(--mono); font-size: 12px; color: var(--accent-2); background: var(--panel-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; }
   .card .links { margin-top: auto; padding-top: 16px; font-family: var(--mono); font-size: 13px; display: flex; gap: 16px; }
+  .card .links span { color: var(--muted); }
 
   .timeline { list-style: none; border-left: 2px solid var(--border); margin-left: 6px; }
   .timeline li { position: relative; padding: 0 0 24px 24px; }
@@ -123,9 +124,9 @@
   <div class="wrap">
     <div class="prompt">$ whoami <span class="cursor"></span></div>
     <h1>Shiv Gamit</h1>
-    <h2>Offensive Security &amp; OSINT</h2>
-    <p>I'm a B.Tech Cyber Security student who builds recon and network-security tools, runs a Kali home lab on a Raspberry Pi 5,
-       and gets far too curious about what's publicly findable. I'm looking for an internship in <b>penetration testing</b> or <b>OSINT analysis</b>.</p>
+    <h2>Offensive Security, AppSec &amp; OSINT</h2>
+    <p>I'm a B.Tech Cyber Security student who builds and tests security tools &ndash; SSRF and prompt-injection defences, auth testing, recon and monitoring &ndash; runs a Kali home lab on a Raspberry Pi 5,
+       and gets far too curious about what's publicly findable. I'm looking for an internship or entry-level role in <b>penetration testing / VAPT</b>, <b>application security</b> or <b>OSINT analysis</b>.</p>
     <div class="btns">
       <a class="btn primary" href="Shiv_Gamit_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
       <a class="btn" href="#projects">View Projects</a>
@@ -153,7 +154,7 @@
         <div><span>location</span><span>India · open to remote</span></div>
         <div><span>education</span><span>B.Tech Cyber Security, UIT-KU</span></div>
         <div><span>year</span><span>3rd (Sem V) &middot; grad. 2028</span></div>
-        <div><span>focus</span><span>Pentesting &middot; OSINT &middot; Bug bounty</span></div>
+        <div><span>focus</span><span>VAPT &middot; AppSec &middot; OSINT</span></div>
         <div><span>lab</span><span>Kali on Raspberry Pi 5</span></div>
         <div><span>status</span><span style="color:var(--accent)">Open to internships</span></div>
       </div>
@@ -176,8 +177,64 @@
           <li>Queries VirusTotal, AbuseIPDB, Shodan and IPInfo in parallel and normalizes the results</li>
           <li>Risk score plus a Malicious / Suspicious / Clean verdict, with MITRE ATT&amp;CK technique mapping</li>
           <li>City-level geolocation, full query audit trail, and keeps working if one feed goes down</li>
+          <li><b>My part:</b> backend and integration &ndash; researched the threat-intel sources, set up API access, and connected the feeds, scoring, Redis and PostgreSQL into one API</li>
         </ul>
         <div class="tags"><span>Node.js</span><span>TypeScript</span><span>Express</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>MITRE ATT&amp;CK</span></div>
+        <div class="links"><a href="https://github.com/UNKNOWN0410/Project-IRIS" target="_blank" rel="noopener">GitHub &rarr;</a></div>
+      </article>
+
+      <article class="card featured">
+        <span class="badge">AppSec &middot; 215 tests</span>
+        <h4>Finder &ndash; Security-First Research Assistant</h4>
+        <p>A research assistant that fetches real web pages and cites every claim. Fetching untrusted URLs and feeding untrusted
+           text to an LLM are two classic attack surfaces, so I built and attacked the defences for both.</p>
+        <ul>
+          <li>SSRF protection that checks the resolved IP, not the URL string: blocked all 15 cases in my own attack suite (decimal, hex, octal and IPv6 loopback, cloud metadata, DNS rebinding, file:// and gopher://, non-HTTP ports) that leaked from a naive client</li>
+          <li>Prompt-injection defence (nonce-delimited untrusted data, hidden-content stripping, output guard): 45/45 corpus cases passed across direct, hidden, encoded, multilingual and exfiltration attacks</li>
+          <li>STRIDE threat model with every control mapped to the OWASP Top 10 and OWASP Top 10 for LLM Apps; OWASP ZAP baseline scan in CI</li>
+          <li>Signed trust receipts, an append-only audit log and a Manifest V3 browser extension</li>
+        </ul>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>SQLite</span><span>SSRF</span><span>Prompt injection</span></div>
+        <div class="links"><a href="https://github.com/UNKNOWN0410/finder" target="_blank" rel="noopener">GitHub &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="badge">Hackathon &middot; Team</span>
+        <h4>CrimeGPT &ndash; Case Documentation &amp; Legal Intelligence</h4>
+        <p>Built for an Ahmedabad City Police Cyber Crime Branch problem statement at Kanad S.H.I.E.L.D. Hackathon 2026.</p>
+        <ul>
+          <li>FastAPI backend: 48 REST endpoints, 12-table PostgreSQL case pool, documents in English, Hindi and Gujarati</li>
+          <li>JWT auth with three roles, step-up PIN, SHA-256 evidence hashing and an append-only audit trail</li>
+          <li>RAG over 1,059 BNS/BNSS/BSA sections with a validator that rejects anything outside the retrieved set</li>
+          <li><b>My part:</b> the auth and security layer, and the legal RAG with its validator</li>
+        </ul>
+        <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>ChromaDB</span><span>Next.js</span><span>Docker</span></div>
+        <div class="links"><a href="https://github.com/UNKNOWN0410/crimegpt-copilot" target="_blank" rel="noopener">GitHub &rarr;</a></div>
+      </article>
+
+      <article class="card">
+        <span class="badge">RF &middot; 211 tests</span>
+        <h4>Airspace &amp; Navigation Security Sensor</h4>
+        <p>A receive-only Raspberry Pi 5 + RTL-SDR sensor that checks aircraft ADS-B broadcasts for spoofing and integrity problems.</p>
+        <ul>
+          <li>Logged 243,732 messages and 42,166 positions from 529 aircraft over 8.3 days; decoder matched an independent implementation on 2,000 messages with 0 mismatches</li>
+          <li>Cut false alerts from 115 to 0 on a public capture without weakening attack detection</li>
+          <li>Caught a train/test leak in my own ML evaluation and published the corrected score</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>RTL-SDR</span><span>ADS-B</span><span>InfluxDB</span><span>Grafana</span></div>
+        <div class="links"><span>Private repo &middot; demo on request</span></div>
+      </article>
+
+      <article class="card">
+        <h4>Lockout Probe</h4>
+        <p>Checks that a login endpoint enforces account lockout and rate limiting and doesn't leak which usernames exist.</p>
+        <ul>
+          <li>Uses generated throwaway identities only &ndash; no wordlists, nothing that could log anyone in</li>
+          <li>Records an engagement reference; writes a PASS/FAIL report and a redacted JSONL audit trail</li>
+          <li>CI-ready exit codes, with a compliant and a leaky demo target</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Auth testing</span><span>VAPT</span></div>
+        <div class="links"><span>Demo on request</span></div>
       </article>
 
       <article class="card">
@@ -194,7 +251,7 @@
 
       <article class="card">
         <h4>Pi Sentinel</h4>
-        <p>A lightweight home-network security monitor with no dependencies beyond the Python standard library.</p>
+        <p>A lightweight host intrusion monitor with no dependencies beyond the Python standard library.</p>
         <ul>
           <li>Detects SSH brute-force attempts and blocks the source IPs with iptables</li>
           <li>Flags connection floods and new listening services, with Telegram alerts</li>
@@ -283,9 +340,10 @@
     <h3 class="sec">Toolkit</h3>
     <div class="skills">
       <div class="skill"><h5>offensive / recon</h5><div class="tags"><span>Nmap</span><span>Burp Suite</span><span>OWASP ZAP</span><span>ffuf</span><span>Gobuster</span><span>Nikto</span><span>sqlmap</span><span>Metasploit</span><span>Hydra</span><span>Wireshark</span></div></div>
+      <div class="skill"><h5>appsec</h5><div class="tags"><span>SSRF</span><span>Prompt injection</span><span>JWT / RBAC</span><span>Auth &amp; lockout testing</span><span>User enumeration</span><span>Audit logging</span></div></div>
       <div class="skill"><h5>osint</h5><div class="tags"><span>Google dorking</span><span>Geolocation</span><span>SOCMINT</span><span>crt.sh</span><span>Wayback</span><span>Shodan</span><span>VirusTotal</span><span>HIBP</span></div></div>
       <div class="skill"><h5>programming</h5><div class="tags"><span>Python</span><span>Bash</span><span>SQL</span><span>TypeScript</span><span>Node.js</span><span>HTML/CSS</span></div></div>
-      <div class="skill"><h5>systems</h5><div class="tags"><span>Kali Linux</span><span>Raspberry Pi</span><span>iptables</span><span>systemd</span><span>Docker</span><span>Git</span><span>Tailscale</span></div></div>
+      <div class="skill"><h5>systems</h5><div class="tags"><span>Kali Linux</span><span>Raspberry Pi</span><span>iptables</span><span>systemd</span><span>Docker</span><span>Git</span><span>Tailscale</span><span>PostgreSQL</span><span>RTL-SDR</span><span>Grafana</span></div></div>
       <div class="skill"><h5>concepts</h5><div class="tags"><span>TCP/IP</span><span>DNS</span><span>OWASP Top 10</span><span>MITRE ATT&amp;CK</span><span>Threat intel</span><span>Attack surface</span></div></div>
     </div>
   </div>
